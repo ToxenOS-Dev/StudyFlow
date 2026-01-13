@@ -1,0 +1,37 @@
+﻿<Window x:Class="StudyFlow.Views.AddTaskWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add Project"
+        Height="360"
+        Width="360"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#141824">
+
+    <StackPanel Margin="20">
+
+        <TextBlock Text="Add New Project"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   Margin="0,0,0,20"
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock Text="Title" Foreground="#C7CBDA"/>
+        <TextBox x:Name="TitleBox" Height="32" Margin="0,4,0,12"/>
+
+        <TextBlock Text="Subject" Foreground="#C7CBDA"/>
+        <TextBox x:Name="SubjectBox" Height="32" Margin="0,4,0,12"/>
+
+        <TextBlock Text="Due date" Foreground="#C7CBDA"/>
+        <DatePicker x:Name="DueDatePicker" Margin="0,4,0,20"/>
+
+        <Button Content="Add Project"
+                Height="33"
+                Background="#4F6BED"
+                Foreground="White"
+                BorderThickness="0"
+                Cursor="Hand"
+                Click="Add_Click"/>
+    </StackPanel>
+</Window>

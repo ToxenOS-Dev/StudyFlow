@@ -1,0 +1,206 @@
+﻿<Window x:Class="StudyFlow.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="StudyFlow" Height="650" Width="1150" WindowStartupLocation="CenterScreen">
+    <!-- ================= WINDOW BACKGROUND ================= -->
+    <Window.Background>
+        <RadialGradientBrush GradientOrigin="0.3,0.2">
+            <GradientStop Color="#1A1F2E" Offset="0"/>
+            <GradientStop Color="#0C0F16" Offset="0.6"/>
+            <GradientStop Color="#05070B" Offset="1"/>
+        </RadialGradientBrush>
+    </Window.Background>
+    <!-- ================= RESOURCES ================= -->
+    <Window.Resources>
+        <!-- Soft glow -->
+        <DropShadowEffect x:Key="SoftGlow" BlurRadius="45" ShadowDepth="0" Color="#4F6BED" Opacity="0.12"/>
+        <!-- Sidebar button style -->
+        <Style x:Key="SidebarButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#E6E9F0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="Margin" Value="6,4"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bg" Background="{TemplateBinding Background}" CornerRadius="14">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#1E2230"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#2A2F45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Task row -->
+        <Style x:Key="TaskRowStyle" TargetType="ListViewItem">
+            <Setter Property="Margin" Value="0,6"/>
+            <Setter Property="Padding" Value="14"/>
+            <Setter Property="Background" Value="#141824"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewItem">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="16">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1A1F30"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#222866"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Toggle switch -->
+        <Style x:Key="ToggleStyle" TargetType="ToggleButton">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Grid Width="46" Height="24">
+                            <Border x:Name="bg" CornerRadius="12" Background="#2A2F3F"/>
+                            <Ellipse x:Name="dot" Width="18" Height="18" Fill="#777" Margin="3" HorizontalAlignment="Left"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bg" Property="Background" Value="#4F6BED"/>
+                                <Setter TargetName="dot" Property="Fill" Value="White"/>
+                                <Setter TargetName="dot" Property="HorizontalAlignment" Value="Right"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <!-- ================= LAYOUT ================= -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="270"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <!-- ================= SIDEBAR ================= -->
+        <Border Grid.Column="0" Margin="18" Background="#141824" BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="24" Effect="{StaticResource SoftGlow}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <!-- LOGO -->
+                <StackPanel Margin="22">
+                    <TextBlock Text="🎓 StudyFlow" FontSize="28" FontWeight="Bold" Foreground="White"/>
+                </StackPanel>
+                <!-- NAV -->
+                <StackPanel Grid.Row="1" Margin="12">
+                    <Button Content="📊 Progress" Style="{StaticResource SidebarButtonStyle}" Click="Progress_Click"/>
+                    <Button Content="⚙ Settings" Style="{StaticResource SidebarButtonStyle}" Click="Settings_Click"/>
+                </StackPanel>
+                <!-- ADD PROJECT -->
+                <Button Grid.Row="2" Content="+ Add Project" Height="50" Margin="20" Background="#4F6BED" Foreground="White" FontSize="16" BorderThickness="0" Cursor="Hand" Click="AddProject_Click"/>
+            </Grid>
+        </Border>
+        <!-- ================= MAIN AREA ================= -->
+        <Grid Grid.Column="1" Margin="0,22,22,22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <!-- TOP BAR -->
+            <!-- USER BOX -->
+            <Border Height="96" CornerRadius="26" Background="#141824" BorderBrush="#22FFFFFF" BorderThickness="1" Padding="18" Effect="{StaticResource SoftGlow}">
+                <Grid Margin="0,0,0,-3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <!-- PROFILE IMAGE -->
+                    <Ellipse Width="60" Height="60" Margin="0,0,15,0">
+                        <Ellipse.Fill>
+                            <ImageBrush ImageSource="{Binding CurrentUser.AvatarPath}" Stretch="UniformToFill" AlignmentY="Top"/>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                    <!-- USER INFO -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentUser.Username}" FontSize="20" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="{Binding CurrentUser.UserId}" FontSize="13" Foreground="#9AA0AF"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <!-- TASK PANEL -->
+            <Border Grid.Row="1" Margin="0,22,0,0" Background="#141824" BorderBrush="#22FFFFFF" BorderThickness="1" CornerRadius="26" Padding="22" Effect="{StaticResource SoftGlow}">
+                <StackPanel>
+                    <!-- HEADERS -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Task" FontSize="16" FontWeight="Bold"/>
+                        <TextBlock Grid.Column="1" Text="Subject" FontSize="16" FontWeight="Bold"/>
+                        <TextBlock Grid.Column="2" Text="Due" FontSize="16" FontWeight="Bold"/>
+                        <TextBlock Grid.Column="3" Text="Done" FontSize="16" FontWeight="Bold"/>
+                    </Grid>
+                    <!-- TASK LIST -->
+                    <ListView x:Name="TaskList" ItemsSource="{Binding Tasks}" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource TaskRowStyle}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="3*"/>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <!-- Title -->
+                                    <TextBlock Text="{Binding Title}" FontSize="16" FontWeight="SemiBold"/>
+                                    <!-- Subject -->
+                                    <TextBlock Grid.Column="1" Text="{Binding Subject}" Foreground="#C7CBDA"/>
+                                    <!-- Due date -->
+                                    <TextBlock Grid.Column="2" Text="{Binding DueDate}" Foreground="#C7CBDA"/>
+                                    <!-- Done toggle -->
+                                    <ToggleButton Grid.Column="3" Margin="0,0,10,0" HorizontalAlignment="Center" Style="{StaticResource ToggleStyle}" IsChecked="{Binding IsCompleted}"/>
+                                    <!-- Delete button -->
+                                    <Button Grid.Column="4" Content="🗑" FontSize="16" Width="34" Height="34" BorderThickness="0" Cursor="Hand" Click="DeleteTask_Click">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Background" Value="Transparent"/>
+                                                <Setter Property="Opacity" Value="0.25"/>
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                                                        <Setter Property="Opacity" Value="1"/>
+                                                        <Setter Property="IsEnabled" Value="True"/>
+                                                        <Setter Property="Background" Value="#2A2F45"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
